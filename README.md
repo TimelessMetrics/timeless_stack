@@ -70,6 +70,10 @@ page and the writer stalls for seconds under maintenance load; see
 [the operations guide](docs/telemetry_data_plane_operations.md#data-volume-filesystem)
 for the symptoms and how to convert an existing volume.
 
+Data-plane authentication is disabled by default so external OTLP, Prometheus,
+and log producers can ingest without Phoenix-issued credentials. Set
+`TIMELESS_DATA_PLANE_AUTH=required` to opt into credential enforcement.
+
 **Performance note:** with rootless podman, published ports go through
 pasta user-mode forwarding, which costs ~13–18% of peak ingest throughput
 at saturation (measured 2026-07-18, timeless_metrics cardinality bank).
@@ -184,6 +188,15 @@ config :timeless_metrics,
   raw_retention_seconds: 180 * 86_400,     # 180 days raw
   daily_retention_seconds: 730 * 86_400    # 2 years rolled up
 ```
+
+The metrics plane keeps rollups at `TIMELESS_METRICS_ROLLUPS`
+(`1h@30d,1d@365d,30d@forever` unless set). Since data plane 0.11.0 a wide
+native range query is answered from a populated tier, joined to raw samples
+where no stored bucket covers the window, and its response names the
+`source` and `effective_step` it used; `source=raw` asks for raw samples
+only. A query whose `step` is left out gets one inferred for about 1,000
+points per series, on a grid aligned to multiples of that step, so its
+first timestamp can precede `start`.
 
 Setting `retention_max_age` to `nil` disables time-based retention.
 Setting `retention_max_size` to `nil` disables size-based retention.

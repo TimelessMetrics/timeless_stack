@@ -38,14 +38,12 @@ if config_env() == :prod do
   # run in the same network namespace as Phoenix but are published separately.
   telemetry_bind = System.get_env("TIMELESS_TELEMETRY_BIND", "127.0.0.1")
 
-  # Data-plane authentication. The stack historically hardcoded :required —
-  # correct when Phoenix's own clients are the only producers, but a wall in
-  # front of external producers (ddnet's log shipper hit 401s on a host
-  # whose exposure is already decided at the container boundary). The
-  # underlying servers are open by default since timeless-libsql 0.7; this
-  # makes the stack's opt-in explicit and overridable per deployment.
+  # Data-plane authentication is opt-in. External producers do not receive
+  # Phoenix-issued credentials, and deployments decide exposure at their
+  # container or network boundary. Set TIMELESS_DATA_PLANE_AUTH=required only
+  # when this stack should provision and enforce data-plane credentials.
   data_plane_auth =
-    case System.get_env("TIMELESS_DATA_PLANE_AUTH", "required") do
+    case System.get_env("TIMELESS_DATA_PLANE_AUTH", "disabled") do
       "required" ->
         :required
 

@@ -38,8 +38,8 @@ runs three separate Rust HTTP owners backed by the public `timeless-libsql`
 extension. Phoenix remains the control plane. It owns users, sessions, token
 issuance, authorization policy, tenancy, configuration, cluster
 administration, Canvas/dashboard state, and process supervision; it never
-opens a telemetry database. The servers themselves no longer require it —
-they start open and this stack opts into auth explicitly.
+opens a telemetry database. The servers and this stack start open. Deployments
+opt into data-plane auth with `TIMELESS_DATA_PLANE_AUTH=required`.
 
 Fresh installations create libSQL virtual tables. Existing installations are
 detected before readiness as fresh, valid libSQL, legacy Rust storage,

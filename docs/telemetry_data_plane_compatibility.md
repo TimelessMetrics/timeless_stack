@@ -137,12 +137,12 @@ minimum-version negotiation, build identity, and storage health. Phoenix
 exposes the combined state under its authenticated telemetry administration
 API.
 
-The servers themselves start open — authentication is opt-in as of
-timeless-libsql's 0.6 line — and this stack opts in explicitly via
-`auth_mode: :required`, so every deployment of this control plane runs with
-authorization enforced. The Phoenix topology is one deployment option among
-several (SQLite-direct, embedded Rust, standalone binaries); it does not set
-the servers' defaults. The shipped policy defaults are:
+The servers and this stack start open: data-plane authentication is opt-in.
+Set `TIMELESS_DATA_PLANE_AUTH=required` when a deployment should have Phoenix
+provision credentials and enforce authorization. The Phoenix topology is one
+deployment option among several (SQLite-direct, embedded Rust, standalone
+binaries); it does not set the servers' defaults. When authentication is
+enabled, the shipped policy defaults are:
 
 | limit | default maximum |
 |---|---:|
