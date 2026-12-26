@@ -13,7 +13,7 @@ Date: 2026-08-02
 
 ## Executed gates
 
-- `timeless-libsql/servers`: with a freshly built extension,
+- `timeless-sqlite/servers`: with a freshly built extension,
   `cargo test --workspace --manifest-path servers/Cargo.toml -- --include-ignored`
   passed all extension-backed metrics, logs, and traces contracts.
 - `timeless_ui`: `mix test` — 112 passed, 1 skipped. The existing restart
@@ -21,7 +21,7 @@ Date: 2026-08-02
 - `timeless_canvas`: `mix test` — 258 passed, 15 tagged `:e2e` excluded.
 - `timeless_traces`: `mix test` — 201 passed.
 - `timeless_stack`: `mix deps.get && mix test` — 37 passed.
-- `timeless-libsql/tests/cli.sh` — completed all extension CLI, rollback,
+- `timeless-sqlite/tests/cli.sh` — completed all extension CLI, rollback,
   pushdown, and oracle sections successfully.
 - `timeless_canvas`: `mix test.e2e` — 15 browser tests passed.
 - `cargo build --release --locked --workspace` and strict Clippy — passed.

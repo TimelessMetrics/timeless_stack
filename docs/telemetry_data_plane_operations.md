@@ -14,7 +14,7 @@ One native `timeless-telemetry-data-plane-0.3.0-<target>.tar.gz` bundle contains
   `bin/timeless-traces-api`;
 - `lib/libtimeless_ext.so` on Linux or `lib/libtimeless_ext.dylib` on macOS;
 - `artifact-manifest.json`, `SBOM.spdx.json`,
-  `THIRD_PARTY_LICENSES.txt`, `licenses/timeless-libsql-MIT.txt`, and
+  `THIRD_PARTY_LICENSES.txt`, `licenses/timeless-sqlite-MIT.txt`, and
   `SHA256SUMS`; and
 - `install.sh` and `uninstall.sh`.
 

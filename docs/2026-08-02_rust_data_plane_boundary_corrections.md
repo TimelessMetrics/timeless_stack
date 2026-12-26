@@ -19,7 +19,7 @@ The production boundary is:
 - External metrics, logs, and traces must never pass through Phoenix.
 
 MinIO/S3 replication testing is explicitly outside this correction series.
-`timeless-libsql` stores durable virtual-table state in ordinary SQLite shadow
+`timeless-sqlite` stores durable virtual-table state in ordinary SQLite shadow
 tables inside the database. Replication, bottomless storage, and file shipping
 remain host/operator concerns and can be tested independently later.
 
@@ -70,7 +70,7 @@ fixtures are reproducible.
 Exit criterion: no Rust-mode Prometheus scrape is parsed in Elixir; the Rust
 process owns the complete scrape-to-storage path; target administration and
 health work through Phoenix; correctness and resource gates pass without a
-silent legacy fallback. **Satisfied:** `timeless-libsql`
+silent legacy fallback. **Satisfied:** `timeless-sqlite`
 `afde954` provides the Rust controller/parser path and authenticated target
 replacement; `timeless_ui` `7a8d3f3`/`83db76e` persists and synchronizes targets,
 skips duplicate Rust-mode Poller jobs, and retains embedded parsing only behind

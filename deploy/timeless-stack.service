@@ -8,7 +8,7 @@ Restart=always
 RestartSec=10
 
 ExecStartPre=-/usr/bin/podman rm -f timeless-stack
-ExecStartPre=/usr/bin/podman pull ghcr.io/awksedgreep/timeless-stack:latest
+ExecStartPre=/usr/bin/podman pull ghcr.io/timelessmetrics/timeless-stack:latest
 
 ExecStart=/usr/bin/podman run --rm --name timeless-stack \
   -p 8428:8428 \
@@ -22,7 +22,7 @@ ExecStart=/usr/bin/podman run --rm --name timeless-stack \
   --health-timeout 5s \
   --health-start-period 15s \
   --health-retries 3 \
-  ghcr.io/awksedgreep/timeless-stack:latest
+  ghcr.io/timelessmetrics/timeless-stack:latest
 
 ExecStop=/usr/bin/podman stop timeless-stack
 

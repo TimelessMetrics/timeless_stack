@@ -53,8 +53,9 @@ defmodule TimelessStack.MixProject do
       # canvas and timeless_ui are not published to hex, so github is their
       # only source; they track main while development is fast (no dot-release
       # tag pins — `mix deps.update` pulls the latest).
-      {:timeless_canvas, github: "awksedgreep/timeless_canvas", branch: "main", override: true},
-      {:timeless_ui, github: "awksedgreep/timeless_ui", branch: "main", override: true},
+      {:timeless_canvas,
+       github: "TimelessMetrics/timeless_canvas", branch: "main", override: true},
+      {:timeless_ui, github: "TimelessMetrics/timeless_ui", branch: "main", override: true},
       {:timeless_logs_dashboard, "~> 0.7", override: true},
       {:recon, "~> 2.5"}
     ]

@@ -2,7 +2,7 @@
 !timeless_stack/
 !timeless_metrics/
 !timeless_ui/
-!timeless-libsql/
+!timeless-sqlite/
 */_build/
 */deps/
 */cover/

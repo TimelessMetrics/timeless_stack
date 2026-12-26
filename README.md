@@ -16,7 +16,7 @@
 
 > "I found it ironic that the first thing you do to time series data is squash the timestamp. That's how the name Timeless was born." --Mark Cotner
 
-An all-in-one observability container that bundles [TimelessMetrics](https://github.com/awksedgreep/timeless_metrics), [TimelessLogs](https://github.com/awksedgreep/timeless_logs), [TimelessTraces](https://github.com/awksedgreep/timeless_traces), and [TimelessUI](https://github.com/awksedgreep/timeless_ui) into a single deployable image.
+An all-in-one observability container that bundles [TimelessMetrics](https://github.com/TimelessMetrics/timeless_metrics), [TimelessLogs](https://github.com/TimelessMetrics/timeless_logs), [TimelessTraces](https://github.com/TimelessMetrics/timeless_traces), and [TimelessUI](https://github.com/TimelessMetrics/timeless_ui) into a single deployable image.
 
 ## Ports
 
@@ -34,7 +34,7 @@ An all-in-one observability container that bundles [TimelessMetrics](https://git
 ```bash
 timeless_secret_key_base="$(openssl rand -base64 64)"
 
-podman pull ghcr.io/awksedgreep/timeless-stack:latest
+podman pull ghcr.io/timelessmetrics/timeless-stack:latest
 
 podman run -d \
   --name timeless-stack \
@@ -49,7 +49,7 @@ podman run -d \
   --health-timeout 5s \
   --health-start-period 15s \
   --health-retries 3 \
-  ghcr.io/awksedgreep/timeless-stack:latest
+  ghcr.io/timelessmetrics/timeless-stack:latest
 ```
 
 All data is stored under `/data` (metrics, logs, traces, and the UI database). Mount a volume to persist across restarts.
@@ -96,9 +96,9 @@ parent/
 ```
 
 ```bash
-git clone https://github.com/awksedgreep/timeless_stack.git
-git clone https://github.com/awksedgreep/timeless_metrics.git
-git clone https://github.com/awksedgreep/timeless_ui.git
+git clone https://github.com/TimelessMetrics/timeless_stack.git
+git clone https://github.com/TimelessMetrics/timeless_metrics.git
+git clone https://github.com/TimelessMetrics/timeless_ui.git
 
 cd timeless_stack
 mix deps.get
@@ -121,7 +121,7 @@ config :timeless_traces, storage: :disk, data_dir: "/data/traces", http: [port: 
 ## Building the Container Locally
 
 From the parent directory containing this repo (the data plane is
-downloaded from the named timeless-libsql release, not built from source —
+downloaded from the named timeless-sqlite release, not built from source —
 the tag must have published artifacts):
 
 ```bash
@@ -136,7 +136,7 @@ podman build --ignorefile timeless_stack/.containerignore \
 
 TimelessStack is a thin orchestration layer. The default production data
 plane is three supervised, signal-specific Rust API processes backed by the
-public `timeless-libsql` extension. Phoenix remains the control plane and the
+public `timeless-sqlite` extension. Phoenix remains the control plane and the
 legacy embedded engines remain available only through the documented offline
 rollback window.
 

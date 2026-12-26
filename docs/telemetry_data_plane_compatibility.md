@@ -1,7 +1,7 @@
 # Rust/libSQL telemetry data plane compatibility
 
 Status: release-promotion branch, Session 5
-Default owner: signal-specific Rust API processes backed by `timeless-libsql`
+Default owner: signal-specific Rust API processes backed by `timeless-sqlite`
 
 This document freezes the application boundary for the first release that
 uses the Rust/libSQL data plane by default. It is intentionally narrower than
@@ -18,7 +18,7 @@ Rocket, an embedded Elixir owner, or another database connection.
 - `timeless-metrics-api`, `timeless-logs-api`, and `timeless-traces-api` each
   own exactly one signal database. They listen on loopback by default and
   require Phoenix-issued credentials and policy files.
-- The binaries use the public `timeless-libsql` virtual tables and commands.
+- The binaries use the public `timeless-sqlite` virtual tables and commands.
   They do not implement a second block store. Extension batching,
   compression, indexing, metrics rollups, retention, and maintenance remain
   authoritative.

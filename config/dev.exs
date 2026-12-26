@@ -27,8 +27,8 @@ config :timeless_ui, :poller,
   metrics_writer: TimelessUI.MetricsDataPlane.Writer
 
 workspace = Path.expand("../..", __DIR__)
-extension = Path.join(workspace, "timeless-libsql/target/release/libtimeless_ext.so")
-server_dir = Path.join(workspace, "timeless-libsql/servers/target/release")
+extension = Path.join(workspace, "timeless-sqlite/target/release/libtimeless_ext.so")
+server_dir = Path.join(workspace, "timeless-sqlite/servers/target/release")
 auth_dir = Path.expand("../data/control/auth", __DIR__)
 
 config :timeless_ui, :telemetry_data_planes, [

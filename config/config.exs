@@ -4,7 +4,7 @@ import Config
 config :opentelemetry,
   traces_exporter: :none
 
-# The release data-plane default is Rust HTTP + timeless-libsql. These library
+# The release data-plane default is Rust HTTP + timeless-sqlite. These library
 # applications stay loaded for migration/rollback APIs but own no runtime
 # database and start no Rocket listener.
 config :timeless_stack, data_plane_mode: :rust

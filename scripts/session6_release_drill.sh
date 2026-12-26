@@ -3,7 +3,7 @@ set -eu
 
 stack=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 workspace=$(CDPATH= cd -- "$stack/.." && pwd)
-libsql="$workspace/timeless-libsql"
+libsql="$workspace/timeless-sqlite"
 target=$(rustc -vV | sed -n 's/^host: //p')
 case "$target" in
   *-apple-darwin) extension="$libsql/target/debug/libtimeless_ext.dylib" ;;
@@ -19,7 +19,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-for repository in timeless-libsql timeless_metrics timeless_logs timeless_traces timeless_ui timeless_stack; do
+for repository in timeless-sqlite timeless_metrics timeless_logs timeless_traces timeless_ui timeless_stack; do
   branch=$(git -C "$workspace/$repository" branch --show-current)
   test "$branch" = release/rust-telemetry-data-plane || {
     echo "$repository is on unexpected branch $branch" >&2
@@ -113,7 +113,7 @@ if [ "${RUN_CONTAINER_DRILL:-0}" = 1 ]; then
   tar -C "$workspace" \
     --exclude='*/.git' --exclude='*/target' --exclude='*/_build' \
     --exclude='*/deps' --exclude='*/dist' \
-    -cf - timeless_stack timeless-libsql |
+    -cf - timeless_stack timeless-sqlite |
     podman build --build-arg "TARGETARCH=$targetarch" \
       --build-arg "TIMELESS_BUILD_COMMIT=$commit" \
       --build-arg "TIMELESS_BUILD_RELEASE=$release" \

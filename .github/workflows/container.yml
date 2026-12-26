@@ -7,7 +7,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: awksedgreep/timeless-stack
+  IMAGE_NAME: timelessmetrics/timeless-stack
 
 jobs:
   build:
@@ -40,7 +40,7 @@ jobs:
       # report its own staleness, so it rots in silence while each release
       # looks green.
       #
-      # Releases are still deliberate: only tagged versions of timeless-libsql
+      # Releases are still deliberate: only tagged versions of timeless-sqlite
       # are eligible, so an in-flight commit can never reach an image. What is
       # gone is the freeze. The exact commit is recorded below and baked into
       # the image, so a build stays identifiable after the fact without a
@@ -55,21 +55,21 @@ jobs:
         id: telemetry-identity
         run: |
           mapfile -t releases < <(git ls-remote --tags --refs --sort=-v:refname \
-            https://github.com/awksedgreep/timeless-libsql 'v*')
+            https://github.com/TimelessMetrics/timeless-sqlite 'v*')
           line="${releases[0]:-}"
           ref="${line##*refs/tags/}"
           commit="${line%%$'\t'*}"
           if [ -z "$ref" ]; then
-            echo "::error::no release tag found on timeless-libsql; refusing to" \
+            echo "::error::no release tag found on timeless-sqlite; refusing to" \
                  "build against an unreleased data plane."
             exit 1
           fi
-          peeled="$(git ls-remote https://github.com/awksedgreep/timeless-libsql \
+          peeled="$(git ls-remote https://github.com/TimelessMetrics/timeless-sqlite \
             "refs/tags/$ref^{}")"
           if [ -n "$peeled" ]; then
             commit="${peeled%%$'\t'*}"
           fi
-          echo "building against timeless-libsql $ref ($commit)"
+          echo "building against timeless-sqlite $ref ($commit)"
           echo "release=$ref" >> "$GITHUB_OUTPUT"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
 

@@ -23,18 +23,18 @@ MinIO/S3 replication testing is not part of that plan; host-level SQLite/libSQL
 replication remains independently testable by operators and direct users.
 
 The prior sustained gate ran from
-`timeless-libsql` `bab775035785b78e0d9879b7d871bbd938e92991` for 9,602.37
+`timeless-sqlite` `bab775035785b78e0d9879b7d871bbd938e92991` for 9,602.37
 seconds, or 8.00197 aggregate signal-hours, and recorded all 12 fault events as
 passed with no workload errors.
 
 The checked evidence is
-`timeless-libsql/docs/evidence/2026-08-02_release_gate_bab7750.json`, SHA-256
+`timeless-sqlite/docs/evidence/2026-08-02_release_gate_bab7750.json`, SHA-256
 `8d3472a3b7843b759e1a1fda830c2668b89da5c96ffa1025aa2069c10158d11d`.
 
 ## Compatibility and migration statement
 
 The default Timeless Stack installation sets `TIMELESS_DATA_PLANE=rust` and
-runs three separate Rust HTTP owners backed by the public `timeless-libsql`
+runs three separate Rust HTTP owners backed by the public `timeless-sqlite`
 extension. Phoenix remains the control plane. It owns users, sessions, token
 issuance, authorization policy, tenancy, configuration, cluster
 administration, Canvas/dashboard state, and process supervision; it never

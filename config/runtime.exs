@@ -69,7 +69,7 @@ if config_env() == :prod do
       value -> String.to_integer(value)
     end
 
-  # Persisted rollup ladder for the Rust metrics plane. timeless-libsql 0.8.4+
+  # Persisted rollup ladder for the Rust metrics plane. timeless-sqlite 0.8.4+
   # creates new databases with no rollups unless this is set, which would leave
   # raw as the only retained form. Set `none` to disable downsampling.
   metrics_rollups =

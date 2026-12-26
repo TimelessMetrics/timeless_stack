@@ -1,5 +1,5 @@
 # Stage 0: Fetch the released data plane. These binaries were built,
-# identity-checked, and install/remove-drilled by the timeless-libsql
+# identity-checked, and install/remove-drilled by the timeless-sqlite
 # release pipeline (docs/ARTIFACTS.md there); rebuilding them from source
 # here cost ~100 minutes per image and shipped bytes no release job had
 # verified. The checksum file is part of the same release.
@@ -16,7 +16,7 @@ RUN test -n "${TIMELESS_BUILD_RELEASE}" && \
       arm64) triple="aarch64-unknown-linux-gnu" ;; \
       *) echo "unsupported TARGETARCH ${TARGETARCH}" >&2; exit 1 ;; \
     esac && \
-    base="https://github.com/awksedgreep/timeless-libsql/releases/download/${TIMELESS_BUILD_RELEASE}" && \
+    base="https://github.com/TimelessMetrics/timeless-sqlite/releases/download/${TIMELESS_BUILD_RELEASE}" && \
     name="timeless-telemetry-data-plane-${TIMELESS_BUILD_RELEASE#v}-${triple}" && \
     curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -O "${base}/${name}.tar.gz" && \
     curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -O "${base}/SHA256SUMS" && \
@@ -72,7 +72,7 @@ FROM docker.io/debian:trixie-slim
 # FROM boundary.
 ARG TIMELESS_BUILD_COMMIT
 ARG TIMELESS_BUILD_RELEASE
-LABEL org.opencontainers.image.base.name="timeless-libsql:${TIMELESS_BUILD_RELEASE}" \
+LABEL org.opencontainers.image.base.name="timeless-sqlite:${TIMELESS_BUILD_RELEASE}" \
       org.opencontainers.image.revision="${TIMELESS_BUILD_COMMIT}" \
       org.opencontainers.image.version="${TIMELESS_BUILD_RELEASE}"
 

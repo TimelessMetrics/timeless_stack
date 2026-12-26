@@ -9,7 +9,7 @@ Branch: `release/rust-telemetry-data-plane`
 |---|---|
 | `timeless_stack` | `9cca31b0480d1a74cf2c2af3c385dc139e2a253a` |
 | `timeless_ui` | `39b845a5e8839021a9742148dae360c2cc70ceac` |
-| `timeless-libsql` | `ff4a6d9f75c5f7c88f6a47ef20e18bcd3477f201` |
+| `timeless-sqlite` | `ff4a6d9f75c5f7c88f6a47ef20e18bcd3477f201` |
 | `timeless_canvas` | `72636bfd8120926679ce4c538b213e7db01a950` |
 
 The Stack lockfile resolves `timeless_ui` to `adb84149a87c5ee5f0fd83f3d192fc08fa9fe3c8`
