@@ -9,7 +9,7 @@
 <h3 align="center">All-in-One Observability Container</h3>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/hexpm/l/timeless_metrics.svg" alt="License"></a>
+  <a href="LICENSE"><img src="https://raw.githubusercontent.com/TimelessMetrics/timeless_stack/main/docs/badges/license.svg" alt="License"></a>
 </p>
 
 ---
